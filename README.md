@@ -11,6 +11,8 @@
 
 Registration Page
 
+
+
 ![Registration Page](img/signup.png "Registration Page")
 
 Login Page
