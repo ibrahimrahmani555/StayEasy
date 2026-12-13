@@ -39,59 +39,38 @@ public class WebSecurityConfig {
 
     @Bean
     public SecurityFilterChain configure(HttpSecurity http) throws Exception {
+        
+
         http
-                .csrf(AbstractHttpConfigurer::disable)
-                .authorizeHttpRequests(req -> req
+                .authorizeHttpRequests(authorize ->
+                        authorize
                                 .requestMatchers(PUBLIC_LINK).permitAll()
                                 .requestMatchers("/", "/index", "/signup").permitAll()
-                .anyRequest().authenticated()
+                                .anyRequest().authenticated()
                 )
-                .formLogin(formLogin -> formLogin
+
+                formLogin()
                 .loginPage("/login")
                 .permitAll()
                 .defaultSuccessUrl("/userForm")
                 .failureUrl("/login?error=true")
                 .usernameParameter("username")
                 .passwordParameter("password")
-
-                )
-                .logout(
+        return http.build();
+        http.csrf().disable()
+                .authorizeHttpRequests((authorize) ->
+                        authorize.anyRequest().authenticated()
+                ).formLogin(
+                        form -> form
+                                .loginPage("/login")
+                                .loginProcessingUrl("/login")
+                                .defaultSuccessUrl("/welcome")
+                                .permitAll()
+                ).logout(
                         logout -> logout
                                 .logoutRequestMatcher(new AntPathRequestMatcher("/logout"))
-                                .logoutSuccessUrl("/login?logout")
                                 .permitAll()
                 );
-
-//        http
-//                .authorizeHttpRequests(authorize ->
-//                        authorize
-//                                .requestMatchers(PUBLIC_LINK).permitAll()
-//                                .requestMatchers("/", "/index", "/signup").permitAll()
-//                                .anyRequest().authenticated()
-//                )
-//
-//                formLogin()
-//                .loginPage("/login")
-//                .permitAll()
-//                .defaultSuccessUrl("/userForm")
-//                .failureUrl("/login?error=true")
-//                .usernameParameter("username")
-//                .passwordParameter("password")
-//        return http.build();
-//        http.csrf().disable()
-//                .authorizeHttpRequests((authorize) ->
-//                        authorize.anyRequest().authenticated()
-//                ).formLogin(
-//                        form -> form
-//                                .loginPage("/login")
-//                                .loginProcessingUrl("/login")
-//                                .defaultSuccessUrl("/welcome")
-//                                .permitAll()
-//                ).logout(
-//                        logout -> logout
-//                                .logoutRequestMatcher(new AntPathRequestMatcher("/logout"))
-//                                .permitAll()
-//                );
         return http.build();
     }
 }
