@@ -50,7 +50,6 @@ public class WebSecurityConfig {
                         .defaultSuccessUrl("/userForm")
                         .failureUrl("/login?error=true")
                         .usernameParameter("username")
-                        .passwordParameter("password")
                 );
         return http.build();
     }
